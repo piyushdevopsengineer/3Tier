@@ -67,26 +67,26 @@ ip_configuration = [{
 }
 key_vault_dev = {
 key_vault1={
+    devkey1={
     key_vault_name = "devkeyvault1"
     location = "centralus"
     rg_name = "dev001"
+}
 }
 }
 key_vault_secrets_dev ={
  secret1={
     secret_name = "vmpass"
     secret_value = "Secure@98754321"
-    keyvault_name  = "devkeyvault1"
-    rg_name        = "dev001"
+    keyvault_key  = "devkey1"
 }
 }
 
 virtual_machine_dev = {
     VM1={
-    nic_name = "devnic1"
+    nic_key = "devnic1"
     rg_name = "dev001"
-    key_vault_name = "devkeyvault1"
-    secret_name = "vmpass"
+    secret_key = "secret1"
     vm_name = "dev_VM"
     location = "centralus"
     size = "Standard_B1s"

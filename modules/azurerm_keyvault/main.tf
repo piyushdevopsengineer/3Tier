@@ -27,10 +27,14 @@ resource "azurerm_key_vault" "keyvault" {
       "Backup",
       "Delete",
       "Restore",
+      "Recover"
     ]
 
     storage_permissions = [
       "Get","Set","List"
     ]
   }
+}
+output "key_vault_ids" {
+  value = { for k, v in azurerm_key_vault.keyvault : k => v.id }
 }
